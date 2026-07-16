@@ -11,8 +11,9 @@ export interface Project {
   id: string;
   name: string;
   version: string;
+  progress: number;
+  status: string;
   startDate: string;
   endDate: string;
-  progress: number;
   modules: Module[];
 }
