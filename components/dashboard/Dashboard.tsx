@@ -1,5 +1,5 @@
 import Header from "./Header";
-import ProjectList from "./ProjectList";
+import ProjectList from "./ProjectCard";
 
 export default function Dashboard() {
   return (

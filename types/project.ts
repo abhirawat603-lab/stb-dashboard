@@ -1,19 +1,12 @@
-export interface Module {
-  id: string;
-  name: string;
-  total: number;
-  pass: number;
-  fail: number;
-  blocked: number;
-}
-
 export interface Project {
-  id: string;
+  id: number;
   name: string;
   version: string;
-  progress: number;
+  buildNumber: string;
   status: string;
+  priority: string;
+  customer?: string;
+  description?: string;
   startDate: string;
-  endDate: string;
-  modules: Module[];
+  expectedEndDate: string;
 }

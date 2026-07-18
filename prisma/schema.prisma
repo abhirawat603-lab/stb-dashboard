@@ -1,0 +1,79 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Project {
+  id               Int       @id @default(autoincrement())
+  name             String
+  version          String
+  buildNumber      String
+  status           String
+
+  priority         String    @default("Medium")
+
+  customer         String?
+
+  description      String?
+
+  startDate        DateTime
+  expectedEndDate  DateTime
+
+  createdAt        DateTime  @default(now())
+
+  modules          Module[]
+}
+
+model Module {
+  id               Int       @id @default(autoincrement())
+
+  name             String
+  totalTestCases   Int
+
+  createdAt        DateTime @default(now())
+
+  projectId        Int
+  project          Project @relation(fields: [projectId], references: [id])
+
+  stats            ModuleStats?
+  executions       ExecutionHistory[]
+}
+
+model ModuleStats {
+  id               Int      @id @default(autoincrement())
+
+  pass             Int      @default(0)
+  fail             Int      @default(0)
+  blocked          Int      @default(0)
+
+  moduleId         Int      @unique
+  module           Module   @relation(fields: [moduleId], references: [id])
+}
+
+model Tester {
+  id               Int      @id @default(autoincrement())
+
+  name             String   @unique
+
+  executions       ExecutionHistory[]
+}
+
+model ExecutionHistory {
+  id               Int      @id @default(autoincrement())
+
+  passAdded        Int
+  failAdded        Int
+  blockedAdded     Int
+
+  createdAt        DateTime @default(now())
+
+  moduleId         Int
+  module           Module @relation(fields: [moduleId], references: [id])
+
+  testerId         Int
+  tester           Tester @relation(fields: [testerId], references: [id])
+}
